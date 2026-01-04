@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farewell Poster | Asma Naeem | A3 Multi-Page Print</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@700&family=Montserrat:wght@400;600;700&family=Roboto+Condensed:wght@300;400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* A3 Landscape Dimensions: 420mm x 297mm */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Poppins', sans-serif;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Web View Controls - HIDDEN BY DEFAULT */
+        .web-controls {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+            display: none; /* Hidden by default */
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1200px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* SHOW when admin mode is active */
+        .web-controls.admin-visible {
+            display: flex;
+        }
+
+        .control-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .control-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .mode-badge {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Multi-page container */
+        .multi-pages-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* A3 Landscape Page Container */
+        .a3-landscape-page {
+            width: 420mm;
+            height: 297mm;
+            background: white;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            page-break-after: always;
+            border-radius: 4px;
+        }
+
+        /* Last page styling */
+        .a3-landscape-page:last-child {
+            page-break-after: auto;
+        }
+
+        .page-number {
+            position: absolute;
+            bottom: 15px;
+            right: 25px;
+            font-size: 13px;
+            color: #999;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 4px 12px;
+            border-radius: 20px;
+            z-index: 10;
+        }
+
+        /* Poster Background Design */
+        .poster-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+            z-index: 0;
+        }
+
+        .decoration-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            z-index: 0;
+        }
+
+        .circle-1 {
+            width: 300px;
+            height: 300px;
+            top: -100px;
+            right: -100px;
+            background: linear-gradient(135deg, #667eea10 0%, #764ba210 100%);
+        }
+
+        .circle-2 {
+            width: 200px;
+            height: 200px;
+            bottom: -80px;
+            left: -80px;
+            background: linear-gradient(135deg, #ff6b6b10 0%, #ff8e5310 100%);
+        }
+
+        .circle-3 {
+            width: 180px;
+            height: 180px;
+            top: 20%;
+            left: 8%;
+            opacity: 0.3;
+            background: linear-gradient(135deg, #4CAF5010 0%, #2196F310 100%);
+        }
+
+        /* ADJUSTED: Further Reduced Poster Header height by 6px (1.5mm) */
+        .poster-header {
+            position: relative;
+            z-index: 1;
+            padding: 26px 50px 16px; /* Further reduced vertical padding */
+            text-align: center;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            flex-shrink: 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            border-bottom: 5px solid #d4af37;
+            min-height: 164px; /* Reduced from 170px to 164px (6px = ~1.5mm) */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Title Styling */
+        .poster-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px; /* Further reduced from 42px */
+            font-weight: 800;
+            margin-bottom: 5px; /* Further reduced */
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(45deg, #ffffff 0%, #d4af37 25%, #ffffff 50%, #d4af37 75%, #ffffff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            letter-spacing: 1.5px;
+            padding-bottom: 5px; /* Further reduced */
+            text-transform: uppercase;
+            line-height: 1.1; /* Tighter line height */
+        }
+
+        .poster-subtitle {
+            font-family: 'Raleway', sans-serif;
+            font-size: 14px; /* Further reduced from 15px */
+            font-weight: 400;
+            margin-bottom: 6px; /* Further reduced */
+            color: rgba(255, 255, 255, 0.95);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            line-height: 1.2; /* Tighter */
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 20px;
+        }
+
+        .poster-date {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4af37 0%, #f7ef8a 100%);
+            color: #1a1a2e;
+            padding: 5px 16px; /* Further reduced */
+            border-radius: 25px;
+            font-weight: 800;
+            font-size: 11px; /* Further reduced from 12px */
+            font-family: 'Montserrat', sans-serif;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-top: 2px; /* Further reduced */
+            align-self: center;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 4px; /* Further reduced */
+        }
+
+        /* ADJUSTED: VERTICAL MESSAGE GRID - 5x5 with further increased height */
+        .poster-messages {
+            position: relative;
+            z-index: 1;
+            padding: 20px 45px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: repeat(5, 1fr);
+            gap: 12px;
+            flex-grow: 1;
+            /* Increased height: 297mm - 164px (header) - 140px (footer) = additional 6px for messages */
+            height: calc(297mm - 164px - 140px);
+        }
+
+        /* ADJUSTED: Message boxes - FURTHER INCREASED VERTICAL HEIGHT by 1.5mm */
+        .message-tile {
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s;
+            border: none;
+            min-height: 153px; /* Increased from 150px to 153px (3px = ~1.5mm) */
+            height: 100%;
+        }
+
+        /* PRINT-OPTIMIZED: Lighter colors with BLACK TEXT */
+        .message-tile.filled.color-1 {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 5px solid #1976d2;
+            color: #000000; /* Changed to black */
+        }
+
+        .message-tile.filled.color-2 {
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 100%);
+            border-left: 5px solid #c2185b;
+            color: #000000; /* Changed to black */
+        }
+
+        .message-tile.filled.color-3 {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left: 5px solid #388e3c;
+            color: #000000; /* Changed to black */
+        }
+
+        .message-tile.filled.color-4 {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-left: 5px solid #f57c00;
+            color: #000000; /* Changed to black */
+        }
+
+        .message-tile.filled.color-5 {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            border-left: 5px solid #7b1fa2;
+            color: #000000; /* Changed to black */
+        }
+
+        .message-tile.filled.color-6 {
+            background: linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 100%);
+            border-left: 5px solid #00796b;
+            color: #000000; /* Changed to black */
+        }
+
+        /* Web view colors with BLACK TEXT */
+        @media screen {
+            .message-tile.filled.color-1 {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: #000000; /* Changed to black */
+            }
+            .message-tile.filled.color-2 {
+                background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+                color: #000000; /* Changed to black */
+            }
+            .message-tile.filled.color-3 {
+                background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+                color: #000000; /* Changed to black */
+            }
+            .message-tile.filled.color-4 {
+                background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+                color: #000000; /* Changed to black */
+            }
+            .message-tile.filled.color-5 {
+                background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+                color: #000000; /* Changed to black */
+            }
+            .message-tile.filled.color-6 {
+                background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+                color: #000000; /* Changed to black */
+            }
+        }
+
+        /* Placeholder tile */
+        .message-tile.placeholder {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-left: 5px dashed #a0aec0;
+            opacity: 0.8;
+            color: #4a5568;
+        }
+
+        /* Hover effects */
+        .message-tile:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            z-index: 2;
+        }
+
+        /* Sender name */
+        .sender-name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 8px;
+            line-height: 1.2;
+            flex-shrink: 0;
+            color: #000000; /* Ensure sender name is also black */
+        }
+
+        /* Message text container */
+        .message-text-container {
+            flex-grow: 1;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+            text-align: left;
+            padding: 0;
+            overflow-x: auto;
+            overflow-y: auto;
+            max-height: 113px; /* Increased from 110px to 113px to match taller boxes */
+            width: 100%;
+            position: relative;
+        }
+
+        /* Message text - ALWAYS BLACK */
+        .message-text {
+            font-size: 13px;
+            line-height: 1.4;
+            font-style: italic;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            width: 100%;
+            padding: 5px 2px;
+            min-height: min-content;
+            text-align: left;
+            color: #000000 !important; /* Force black text */
+        }
+
+        /* Remove centering and allow top alignment */
+        .message-text-container:not(.has-long-text) .message-text {
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            color: #000000 !important; /* Force black text */
+        }
+
+        /* Better scrollbar styling */
+        .message-text-container::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        
+        .message-text-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .message-text-container::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+
+        .message-text-container::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        /* Text size classes */
+        .message-text.short {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #000000 !important;
+        }
+
+        .message-text.medium {
+            font-size: 14px;
+            line-height: 1.45;
+            color: #000000 !important;
+        }
+
+        .message-text.long {
+            font-size: 13px;
+            line-height: 1.4;
+            color: #000000 !important;
+        }
+
+        .message-text.very-long {
+            font-size: 12px;
+            line-height: 1.35;
+            color: #000000 !important;
+        }
+
+        .message-text.extremely-long {
+            font-size: 11px;
+            line-height: 1.3;
+            color: #000000 !important;
+        }
+
+        .message-text.placeholder-text {
+            color: #718096;
+            font-style: normal;
+        }
+
+        /* Department badge */
+        .department-badge {
+            display: inline-block;
+            font-size: 10px;
+            padding: 4px 10px;
+            border-radius: 10px;
+            margin-top: 8px;
+            align-self: flex-start;
+            flex-shrink: 0;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #000000; /* Department badge also black */
+        }
+
+        /* ADJUSTED: SIMPLIFIED Footer - ONLY TWO LINES */
+        .poster-footer {
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 20px 35px 15px; /* Reduced vertical padding */
+            text-align: center;
+            flex-shrink: 0;
+            box-shadow: 0 -5px 30px rgba(0, 0, 0, 0.4);
+            border-top: 3px solid #d4af37;
+            min-height: 110px; /* SIGNIFICANTLY REDUCED from 140px */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0 40px;
+            border-radius: 0 0 4px 4px;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 42px; /* Larger for emphasis */
+            font-weight: 700;
+            color: #ffd700;
+            margin-bottom: 8px; /* Slightly reduced */
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+            line-height: 1.1;
+        }
+
+        .footer-text {
+            font-size: 22px; /* Larger for emphasis */
+            font-weight: 500;
+            opacity: 1;
+            line-height: 1.3;
+            margin-bottom: 0; /* No bottom margin since no stats bar */
+            font-family: 'Raleway', sans-serif;
+            max-width: 900px; /* Full width */
+            margin-left: auto;
+            margin-right: auto;
+            color: #ffffff;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+            display: block !important;
+            visibility: visible !important;
+        }
+
+        /* REMOVED: Stats bar completely */
+
+        /* For pages without header */
+        .no-header-page .poster-messages {
+            height: calc(297mm - 110px); /* Updated for reduced footer */
+            padding-top: 40px;
+        }
+
+        /* For pages without footer */
+        .no-footer-page .poster-messages {
+            height: calc(297mm - 164px); /* Updated for further reduced header */
+        }
+
+        /* ADJUSTED: Increase message grid height due to smaller footer */
+        .poster-messages {
+            height: calc(297mm - 164px - 110px); /* More space due to smaller footer */
+        }
+
+        /* PRINT OPTIMIZATIONS */
+        @media print {
+            @page {
+                margin: 0 !important;
+                size: A3 landscape !important;
+            }
+            
+            body {
+                background: white !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+            
+            /* Hide non-poster elements */
+            .web-controls,
+            .instructions,
+            .page-nav,
+            .status-message,
+            .loading-screen {
+                display: none !important;
+            }
+            
+            /* Ensure pages print correctly */
+            .a3-landscape-page {
+                box-shadow: none !important;
+                margin: 0 !important;
+                width: 420mm !important;
+                height: 297mm !important;
+                page-break-after: always !important;
+                border-radius: 0 !important;
+            }
+            
+            .a3-landscape-page:last-child {
+                page-break-after: auto !important;
+            }
+            
+            /* Hide page numbers */
+            .page-number {
+                display: none !important;
+            }
+            
+            /* Hide empty placeholders when printing */
+            .message-tile.placeholder {
+                display: none !important;
+            }
+            
+            /* For printing, show full content without scroll */
+            .message-text-container {
+                overflow: visible !important;
+                max-height: none !important;
+                height: auto !important;
+            }
+            
+            .message-text {
+                display: block !important;
+                overflow: visible !important;
+                font-size: 12px !important;
+                word-wrap: break-word !important;
+                white-space: normal !important;
+                color: #000000 !important; /* Force black text in print */
+            }
+            
+            /* Remove hover effects */
+            .message-tile:hover {
+                transform: none !important;
+            }
+            
+            /* Adjust heights for printing */
+            .poster-messages {
+                height: calc(297mm - 164px - 110px) !important; /* Updated for smaller footer */
+            }
+            
+            .no-header-page .poster-messages {
+                height: calc(297mm - 110px) !important; /* Updated for smaller footer */
+            }
+            
+            .no-footer-page .poster-messages {
+                height: calc(297mm - 164px) !important; /* Updated for reduced header */
+            }
+            
+            /* Force black text for all message content in print */
+            .sender-name,
+            .department-badge {
+                color: #000000 !important;
+            }
+            
+            /* ADJUSTED: Simplified footer print styles */
+            .footer-text {
+                font-size: 20px !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                display: block !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+                text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5) !important;
+                background: transparent !important;
+                max-width: 900px !important;
+            }
+            
+            .signature {
+                font-size: 40px !important;
+                color: #ffd700 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            
+            /* Ensure footer background prints correctly */
+            .poster-footer {
+                background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%) !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                padding: 20px 35px 15px !important;
+                margin: 0 40px !important;
+                min-height: 110px !important;
+            }
+            
+            /* REMOVED: All stats bar print styles */
+            
+            /* Ensure the dark background prints with proper colors */
+            .poster-header {
+                background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%) !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            
+            .poster-date {
+                background: linear-gradient(135deg, #d4af37 0%, #f7ef8a 100%) !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+
+        /* Instructions - HIDDEN BY DEFAULT */
+        .instructions {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            margin-top: 25px;
+            max-width: 1200px;
+            width: 100%;
+            font-size: 14px;
+            color: #4a5568;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: none; /* Hidden by default */
+        }
+
+        /* SHOW when admin mode is active */
+        .instructions.admin-visible {
+            display: block;
+        }
+
+        .instructions h3 {
+            color: #2c3e50;
+            margin-bottom: 12px;
+            font-size: 18px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .instructions ul {
+            padding-left: 25px;
+            margin-bottom: 12px;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        /* Page navigation - HIDDEN BY DEFAULT */
+        .page-nav {
+            display: none; /* Hidden by default */
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* SHOW when admin mode is active */
+        .page-nav.admin-visible {
+            display: flex;
+        }
+
+        .page-nav-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .page-nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .current-page {
+            background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
+            transform: scale(1.05);
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            color: white;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Status Messages */
+        .status-message {
+            position: fixed;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 24px;
+            border-radius: 10px;
+            z-index: 1001;
+            font-weight: 600;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            animation: fadeInOut 3s ease;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .status-success {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+        }
+
+        .status-error {
+            background: linear-gradient(135deg, #f44336 0%, #c62828 100%);
+            color: white;
+        }
+
+        .status-info {
+            background: linear-gradient(135deg, #2196F3 0%, #1565C0 100%);
+            color: white;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; top: 15px; }
+            10% { opacity: 1; top: 25px; }
+            90% { opacity: 1; top: 25px; }
+            100% { opacity: 0; top: 15px; }
+        }
+
+        /* Scroll hint for long messages */
+        .scroll-hint {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            font-size: 10px;
+            color: rgba(0, 0, 0, 0.4);
+            background: rgba(255, 255,255, 0.7);
+            padding: 2px 6px;
+            border-radius: 3px;
+            display: none;
+        }
+
+        .message-text-container:hover .scroll-hint {
+            display: block;
+        }
+
+        /* Print shortcut hint (only visible when controls are hidden) */
+        .print-shortcut {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            cursor: pointer;
+            z-index: 999;
+            display: none; /* Hidden by default */
+            transition: all 0.3s;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .print-shortcut:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        /* SHOW when admin mode is NOT active */
+        .print-shortcut.visible {
+            display: block;
+        }
+
+        /* Connection test panel */
+        .connection-test {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .connection-test.failed {
+            border-left-color: #f44336;
+        }
+
+        .test-result {
+            margin: 5px 0;
+            padding: 5px 10px;
+            background: rgba(0,0,0,0.05);
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        .test-success {
+            color: #4CAF50;
+        }
+
+        .test-failure {
+            color: #f44336;
+        }
+
+        /* Manual refresh button */
+        .manual-refresh-btn {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-left: 10px;
+            transition: all 0.3s;
+        }
+
+        .manual-refresh-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 152, 0, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="spinner"></div>
+        <h2>🎨 Creating Farewell Poster</h2>
+        <p id="loadingText">Loading messages with simplified footer...</p>
+    </div>
+
+    <!-- Status Messages Container -->
+    <div id="statusContainer"></div>
+
+    <!-- Print Shortcut (visible when controls are hidden) -->
+    <div class="print-shortcut" id="printShortcut" onclick="printPoster()">
+        🖨️ Print Poster
+    </div>
+
+    <!-- Web View Controls -->
+    <div class="web-controls" id="webControls">
+        <button class="control-btn" onclick="printPoster()" id="printBtn">
+            🖨️ Print Poster
+        </button>
+        <button class="control-btn" onclick="refreshMessages()" id="refreshBtn">
+            🔄 Refresh Messages
+        </button>
+        <button class="control-btn" onclick="toggleMode()">
+            🎭 Toggle Mode
+        </button>
+        <div class="mode-badge" id="modeBadge">GOOGLE SHEETS MODE</div>
+        <button class="control-btn" onclick="openGoogleSheet()" style="background: linear-gradient(135deg, #34A853 0%, #0D652D 100%);">
+            📊 Open Google Sheet
+        </button>
+        <button class="control-btn" onclick="testConnection()" style="background: linear-gradient(135deg, #2196F3 0%, #1565C0 100%);">
+            🔧 Test Connection
+        </button>
+        <button class="control-btn" onclick="forceRefresh()" style="background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);">
+            ⚡ Force Refresh
+        </button>
+        <div class="last-update" id="lastUpdate" style="font-size: 12px; color: #666; padding: 5px 10px; background: rgba(0,0,0,0.05); border-radius: 5px;">
+            Last update: Never
+        </div>
+    </div>
+
+    <!-- Multi Pages Container -->
+    <div class="multi-pages-container" id="multiPagesContainer">
+        <!-- Pages will be dynamically generated here -->
+    </div>
+
+    <!-- Page Navigation -->
+    <div class="page-nav" id="pageNav" style="display: none;"></div>
+
+    <!-- Instructions -->
+    <div class="instructions" id="instructionsPanel">
+        <h3>🖨️ A3 Multi-Page Farewell Poster</h3>
+        <ul>
+            <li><strong>Google Sheets Integration:</strong> Real-time connection to your Google Sheet</li>
+            <li><strong>25 Messages Per Page:</strong> Exactly 25 message boxes per A3 page</li>
+            <li><strong>Simplified Footer:</strong> Only two lines: signature and department</li>
+            <li><strong>Taller Message Boxes:</strong> Increased vertical height by additional 1.5mm</li>
+            <li><strong>Compact Footer:</strong> Footer height significantly reduced</li>
+            <li><strong>Vertical Expansion:</strong> Message boxes expand vertically with larger text</li>
+            <li><strong>No Overlap Fix:</strong> Date no longer overlaps with message boxes</li>
+            <li><strong>Auto-Adjust Text:</strong> Font size increases for shorter messages</li>
+            <li><strong>Scrollable Long Messages:</strong> Very long messages are scrollable in both directions</li>
+            <li><strong>Printing:</strong> Click "Print Poster", select <strong>A3, Landscape</strong></li>
+            <li><strong>Auto-Refresh:</strong> Data refreshes every 1 minute</li>
+            <li><strong>Dual Mode:</strong> Switch between Google Sheets and Demo data</li>
+            <li><strong>Force Refresh:</strong> Use "Force Refresh" button to bypass all caches</li>
+        </ul>
+        <p>
+            <strong>Current Mode:</strong> <span id="currentModeDisplay">Google Sheets Mode</span> | 
+            <strong>Total Messages:</strong> <span id="totalMessageCount">0</span> | 
+            <strong>Pages:</strong> <span id="pageCount">1</span> | 
+            <strong>Filled Boxes:</strong> <span id="filledMessageCount">0</span>
+            <button class="manual-refresh-btn" onclick="refreshMessages()">🔄 Manual Refresh</button>
+        </p>
+        <p><strong>Last Updated:</strong> <span id="lastUpdateTime">Never</span> <span id="refreshTimer" style="margin-left: 10px; color: #666; font-size: 12px;"></span></p>
+        
+        <!-- Connection Test Results -->
+        <div id="connectionTestResults" style="display: none;"></div>
+    </div>
+
+    <script>
+        // ===== CONFIGURATION =====
+        const CONFIG = {
+            sheetId: '1Qf0Fyn9_l-IqrfwxjHjgws4rkC_-oS6fpA7YyzTnlTU',
+            sheetName: 'Sheet1',
+            messagesPerPage: 25,
+            refreshInterval: 1, // Reduced to 1 minute for better updates
+            maxWords: 50,
+            debug: true,
+            cacheTime: 5000, // Reduced cache time to 5 seconds
+            timeout: 15000,
+            
+            // Google Sheets API with cache busting
+            useCacheBusting: true,
+            forceRefresh: false
+        };
+
+        // ===== COLOR PALETTES =====
+        const PRINT_COLORS = [
+            { name: 'color-1' },
+            { name: 'color-2' },
+            { name: 'color-3' },
+            { name: 'color-4' },
+            { name: 'color-5' },
+            { name: 'color-6' }
+        ];
+
+        // ===== DEMO DATA =====
+        const DEMO_MESSAGES = Array.from({ length: 60 }, (_, i) => {
+            const messageTemplates = [
+                "Thank you! Best wishes for your future endeavors.",
+                "Your positivity brightened our days. Wishing you success!",
+                "It was a pleasure working with you. Best of luck!",
+                "We'll miss your cheerful presence in the office.",
+                "Wishing you all the best in your new journey.",
+                "Working with you was an absolute pleasure. Your dedication and professionalism set a wonderful example for all of us. We'll miss you greatly!",
+                "Your contributions have been invaluable to our team. The office won't be the same without your insightful contributions and cheerful presence.",
+                "Thank you for your hard work and dedication. Your positive attitude made a real difference to our team every single day.",
+                "Asma, your journey with us has been truly inspirational. From day one, you demonstrated exceptional talent and unwavering dedication that elevated our entire team. Your ability to navigate challenges with grace and intelligence created a work environment that was both productive and joyful.",
+                "Your innovative solutions to complex problems and your willingness to mentor others created a lasting impact. While we're sad to see you leave, we're excited for the incredible opportunities that await you in your future career path."
+            ];
+            
+            const message = messageTemplates[Math.floor(Math.random() * messageTemplates.length)];
+            const wordCount = message.split(' ').length;
+            
+            return {
+                timestamp: new Date().toISOString(),
+                name: `Colleague ${i + 1}`,
+                department: ['Conduct', 'Examination', 'HR', 'IT', 'Finance', 'Admin'][Math.floor(Math.random() * 6)],
+                message: message,
+                wordCount: wordCount
+            };
+        });
+
+        // Add special messages
+        DEMO_MESSAGES[0] = {
+            timestamp: '2024-12-27 10:30:00',
+            name: 'Kausar Tamveer',
+            department: 'Examination',
+            message: 'Best wishes for your future endeavors. Your dedication has been truly inspirational.',
+            wordCount: 12
+        };
+
+        DEMO_MESSAGES[1] = {
+            timestamp: '2024-12-27 11:00:00',
+            name: 'Sarah Johnson',
+            department: 'HR',
+            message: 'Your dedication and professionalism have been truly inspiring. Best wishes for your future journey and all the success ahead!',
+            wordCount: 16
+        };
+
+        DEMO_MESSAGES[15] = {
+            timestamp: '2024-12-27 12:00:00',
+            name: 'Sehrish',
+            department: 'Karachi',
+            message: 'xcgsdgs dfghedhd jfljws skfjskuflfljjlfsjnmcvkjel,sflwjfgwlej slflweufncwkleyfslkdcelsjwpoefjlwe lsfjlwjfelfflwkefhlwjefascjnwlcnlsuflsfjsofhlsj ncolswl,nsclweyhflsfjlwjcflweujfljflescnmsj hclshflwsjfvlscnkvhfslnmsljhloewjfwjfleuflw',
+            wordCount: 45
+        };
+
+        DEMO_MESSAGES[16] = {
+            timestamp: '2024-12-27 12:30:00',
+            name: 'Saad Iqbal',
+            department: 'IT',
+            message: 'khyif khweifh ihw kawhoifh h hawf hiw skh khishf iawhf laihfciaghflnhsdh kljhlasdhib kashklhlk,jfawifhknf hfihwfnawfh khfihnoqefoyqhfw fi iqwhefiqwhfibieq ilheifhqifhqihfi lqihfqifh qifhqwigfklhiqfh wfhwifh ca;;fhiuef qweiefhqwi fh ifhi fh fh ifh lfhb i fhi',
+            wordCount: 55
+        };
+
+        // ===== STATE =====
+        let isDemoMode = false;
+        let messages = [];
+        let currentPage = 1;
+        let totalPages = 1;
+        let isPrinting = false;
+        let isAdminMode = false;
+        let lastFetchTime = null;
+        let cachedData = null;
+        let isFetching = false;
+        let forceRefreshFlag = false;
+        let refreshTimer = null;
+        let lastMessageCount = 0;
+
+        // ===== ADMIN MODE FUNCTIONS =====
+        function checkAdminMode() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const adminParam = urlParams.get('admin');
+            
+            if (adminParam === 'print123') {
+                isAdminMode = true;
+                // Show admin controls
+                document.getElementById('webControls').classList.add('admin-visible');
+                document.getElementById('instructionsPanel').classList.add('admin-visible');
+                document.getElementById('pageNav').classList.add('admin-visible');
+                document.getElementById('printShortcut').classList.remove('visible');
+                
+                // Update mode badge for admin
+                const badge = document.getElementById('modeBadge');
+                badge.textContent = 'ADMIN MODE';
+                badge.style.background = 'linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%)';
+                
+                showStatus('Admin mode activated', 'success');
+            } else {
+                isAdminMode = false;
+                // Hide admin controls
+                document.getElementById('webControls').classList.remove('admin-visible');
+                document.getElementById('instructionsPanel').classList.remove('admin-visible');
+                document.getElementById('pageNav').classList.remove('admin-visible');
+                document.getElementById('printShortcut').classList.add('visible');
+            }
+            
+            updateModeDisplay();
+        }
+
+        // ===== HELPER FUNCTIONS =====
+        function showStatus(message, type = 'info') {
+            const statusContainer = document.getElementById('statusContainer');
+            const statusDiv = document.createElement('div');
+            statusDiv.className = `status-message status-${type}`;
+            statusDiv.textContent = message;
+            statusContainer.appendChild(statusDiv);
+            
+            setTimeout(() => {
+                statusDiv.remove();
+            }, 3000);
+        }
+
+        function updateModeDisplay() {
+            const modeDisplay = document.getElementById('currentModeDisplay');
+            modeDisplay.textContent = isDemoMode ? 'Demo Mode' : 'Google Sheets Mode';
+            modeDisplay.style.color = isDemoMode ? '#4CAF50' : '#ff6b6b';
+            modeDisplay.style.fontWeight = 'bold';
+        }
+
+        function updateLastUpdateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString();
+            const dateString = now.toLocaleDateString();
+            
+            document.getElementById('lastUpdate').textContent = `Last update: ${timeString}`;
+            document.getElementById('lastUpdateTime').textContent = `${dateString} ${timeString}`;
+            lastFetchTime = now;
+            
+            // Start refresh timer
+            startRefreshTimer();
+        }
+
+        function startRefreshTimer() {
+            clearInterval(refreshTimer);
+            let seconds = 60;
+            
+            refreshTimer = setInterval(() => {
+                seconds--;
+                const timerElement = document.getElementById('refreshTimer');
+                if (timerElement) {
+                    timerElement.textContent = `(Refreshing in ${seconds}s)`;
+                }
+                
+                if (seconds <= 0) {
+                    clearInterval(refreshTimer);
+                    if (!isDemoMode) {
+                        refreshMessages();
+                    }
+                }
+            }, 1000);
+        }
+
+        function getTextSizeClass(message) {
+            const words = message.split(' ').length;
+            
+            if (words <= 15) return 'short';
+            if (words <= 25) return 'medium';
+            if (words <= 35) return 'long';
+            if (words <= 45) return 'very-long';
+            return 'extremely-long';
+        }
+
+        function isEmptyMessage(messageObj) {
+            return !messageObj.message || 
+                   messageObj.message.trim() === '' ||
+                   messageObj.message.includes('Add your farewell message');
+        }
+
+        function getColorClass(index) {
+            return PRINT_COLORS[index % PRINT_COLORS.length].name;
+        }
+
+        // ===== PAGINATION =====
+        function splitMessagesIntoPages(messages) {
+            const pages = [];
+            const totalMessages = messages.length;
+            
+            // Calculate pages needed
+            const pageCount = Math.max(1, Math.ceil(totalMessages / CONFIG.messagesPerPage));
+            
+            for (let pageNum = 0; pageNum < pageCount; pageNum++) {
+                const startIndex = pageNum * CONFIG.messagesPerPage;
+                const endIndex = startIndex + CONFIG.messagesPerPage;
+                const pageMessages = messages.slice(startIndex, endIndex);
+                
+                pages.push(pageMessages);
+            }
+            
+            return pages;
+        }
+
+        // ===== GOOGLE SHEETS INTEGRATION - FIXED WITH CACHE BUSTING =====
+        async function fetchFromGoogleSheets() {
+            // If force refresh is requested, clear all caches
+            if (forceRefreshFlag) {
+                cachedData = null;
+                forceRefreshFlag = false;
+                console.log('Force refresh requested - clearing cache');
+            }
+            
+            // Check cache first (with shorter cache time)
+            if (cachedData && lastFetchTime) {
+                const cacheAge = Date.now() - lastFetchTime.getTime();
+                if (cacheAge < CONFIG.cacheTime) {
+                    console.log('Using cached data (age:', cacheAge, 'ms)');
+                    return cachedData;
+                }
+            }
+            
+            if (isFetching) {
+                console.log('Already fetching, waiting...');
+                return cachedData || [];
+            }
+            
+            isFetching = true;
+            const sheetId = CONFIG.sheetId;
+            const sheetName = CONFIG.sheetName;
+            
+            // Add cache busting parameter
+            const cacheBuster = forceRefreshFlag ? '&_=' + Date.now() : '&_nocache=' + Date.now();
+            
+            // Try multiple methods with cache busting
+            const methods = [
+                // Method 1: CSV via CORS proxy with cache busting
+                {
+                    name: 'CSV via CORS Proxy',
+                    url: `https://corsproxy.io/?${encodeURIComponent(`https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv&sheet=${sheetName}${cacheBuster}`)}`,
+                    parser: parseCSVData
+                },
+                // Method 2: JSON via CORS proxy with cache busting
+                {
+                    name: 'JSON via CORS Proxy',
+                    url: `https://corsproxy.io/?${encodeURIComponent(`https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&sheet=${sheetName}${cacheBuster}`)}`,
+                    parser: parseGoogleVisualizationData
+                },
+                // Method 3: Alternative CORS proxy
+                {
+                    name: 'Alternative CORS Proxy',
+                    url: `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&sheet=${sheetName}${cacheBuster}`)}`,
+                    parser: parseGoogleVisualizationData
+                },
+                // Method 4: Direct CSV (may work in some browsers)
+                {
+                    name: 'Direct CSV',
+                    url: `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${sheetName}${cacheBuster}`,
+                    parser: parseCSVData
+                }
+            ];
+            
+            let data = null;
+            let successfulMethod = null;
+            
+            for (const method of methods) {
+                try {
+                    console.log(`Trying method: ${method.name} with cache buster`);
+                    
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(() => controller.abort(), CONFIG.timeout);
+                    
+                    const response = await fetch(method.url, {
+                        method: 'GET',
+                        mode: 'cors',
+                        headers: { 
+                            'Accept': 'text/plain,text/html,application/json',
+                            'Cache-Control': 'no-cache, no-store, must-revalidate',
+                            'Pragma': 'no-cache',
+                            'Expires': '0'
+                        },
+                        signal: controller.signal
+                    });
+                    
+                    clearTimeout(timeoutId);
+                    
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+                    
+                    const responseText = await response.text();
+                    
+                    if (!responseText || responseText.trim().length === 0) {
+                        throw new Error('Empty response');
+                    }
+                    
+                    // Parse the data
+                    data = method.parser(responseText);
+                    
+                    if (data && data.length > 0) {
+                        successfulMethod = method.name;
+                        console.log(`✅ Success with ${method.name}: ${data.length} messages`);
+                        
+                        // Check if we got new messages
+                        if (lastMessageCount > 0 && data.length > lastMessageCount) {
+                            const newMessages = data.length - lastMessageCount;
+                            showStatus(`🎉 ${newMessages} new message(s) received!`, 'success');
+                        }
+                        lastMessageCount = data.length;
+                        
+                        break;
+                    }
+                    
+                } catch (error) {
+                    console.log(`❌ ${method.name} failed:`, error.message);
+                    continue;
+                }
+            }
+            
+            if (!data || data.length === 0) {
+                throw new Error('All connection methods failed');
+            }
+            
+            // Cache the data (but with short lifetime)
+            cachedData = data;
+            updateLastUpdateTime();
+            
+            showStatus(`✅ Connected via ${successfulMethod} (${data.length} messages)`, 'success');
+            
+            return data;
+        }
+
+        // Parse Google Visualization JSON data
+        function parseGoogleVisualizationData(jsonText) {
+            try {
+                // Extract JSON from the response (Google wraps it in a function call)
+                const jsonStart = jsonText.indexOf('{');
+                const jsonEnd = jsonText.lastIndexOf('}') + 1;
+                const jsonStr = jsonText.substring(jsonStart, jsonEnd);
+                const data = JSON.parse(jsonStr);
+                
+                if (!data.table || !data.table.cols || !data.table.rows) {
+                    return [];
+                }
+                
+                const messages = [];
+                const cols = data.table.cols;
+                
+                for (let i = 0; i < data.table.rows.length; i++) {
+                    const row = data.table.rows[i];
+                    const cells = row.c;
+                    
+                    // Skip if not enough cells
+                    if (!cells || cells.length < 4) continue;
+                    
+                    const timestamp = cells[0] ? cells[0].v : new Date().toISOString();
+                    const name = cells[1] ? cells[1].v : `Colleague ${i + 1}`;
+                    const department = cells[2] ? cells[2].v : 'Team';
+                    const messageText = cells[3] ? cells[3].v : '';
+                    
+                    if (name && messageText) {
+                        const words = messageText.split(/\s+/);
+                        messages.push({
+                            timestamp: timestamp,
+                            name: name.toString().trim(),
+                            department: department.toString().trim(),
+                            message: messageText.toString().trim(),
+                            wordCount: words.length
+                        });
+                    }
+                }
+                
+                return messages;
+            } catch (error) {
+                console.error('JSON parsing error:', error);
+                return [];
+            }
+        }
+
+        // Parse HTML table data
+        function parseHTMLTableData(htmlText) {
+            try {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(htmlText, 'text/html');
+                const table = doc.querySelector('table');
+                
+                if (!table) return [];
+                
+                const messages = [];
+                const rows = table.querySelectorAll('tr');
+                
+                // Skip header row
+                for (let i = 1; i < rows.length; i++) {
+                    const cells = rows[i].querySelectorAll('td');
+                    
+                    if (cells.length >= 4) {
+                        const timestamp = cells[0].textContent.trim() || new Date().toISOString();
+                        const name = cells[1].textContent.trim() || `Colleague ${i}`;
+                        const department = cells[2].textContent.trim() || 'Team';
+                        const messageText = cells[3].textContent.trim() || '';
+                        
+                        if (name && messageText) {
+                            const words = messageText.split(/\s+/);
+                            messages.push({
+                                timestamp: timestamp,
+                                name: name,
+                                department: department,
+                                message: messageText,
+                                wordCount: words.length
+                            });
+                        }
+                    }
+                }
+                
+                return messages;
+            } catch (error) {
+                console.error('HTML parsing error:', error);
+                return [];
+            }
+        }
+
+        // Parse CSV data
+        function parseCSVData(csvText) {
+            try {
+                // Simple CSV parsing
+                const lines = csvText.split('\n').filter(line => line.trim() && !line.startsWith('Timestamp,'));
+                
+                if (lines.length === 0) return [];
+                
+                const messages = [];
+                
+                for (let i = 0; i < lines.length; i++) {
+                    try {
+                        // Handle quoted fields with commas
+                        const row = [];
+                        let currentField = '';
+                        let inQuotes = false;
+                        
+                        for (let j = 0; j < lines[i].length; j++) {
+                            const char = lines[i][j];
+                            
+                            if (char === '"') {
+                                inQuotes = !inQuotes;
+                            } else if (char === ',' && !inQuotes) {
+                                row.push(currentField.trim().replace(/^"|"$/g, ''));
+                                currentField = '';
+                            } else {
+                                currentField += char;
+                            }
+                        }
+                        
+                        // Add last field
+                        row.push(currentField.trim().replace(/^"|"$/g, ''));
+                        
+                        if (row.length >= 4) {
+                            const timestamp = row[0] || new Date().toISOString();
+                            const name = row[1] || `Colleague ${i + 1}`;
+                            const department = row[2] || 'Team';
+                            const messageText = row.slice(3).join(',') || '';
+                            
+                            if (name && messageText) {
+                                const words = messageText.split(/\s+/);
+                                messages.push({
+                                    timestamp: timestamp,
+                                    name: name,
+                                    department: department,
+                                    message: messageText,
+                                    wordCount: words.length
+                                });
+                            }
+                        }
+                    } catch (lineError) {
+                        console.log('Line parsing error:', lineError);
+                        continue;
+                    }
+                }
+                
+                return messages;
+            } catch (error) {
+                console.error('CSV parsing error:', error);
+                return [];
+            }
+        }
+
+        // ===== TEST CONNECTION =====
+        async function testConnection() {
+            const testResults = document.getElementById('connectionTestResults');
+            testResults.style.display = 'block';
+            testResults.innerHTML = '<h4>🔧 Testing Connection Methods...</h4>';
+            
+            const methods = [
+                {
+                    name: 'CSV via CORS Proxy',
+                    url: `https://corsproxy.io/?${encodeURIComponent(`https://docs.google.com/spreadsheets/d/${CONFIG.sheetId}/export?format=csv&sheet=${CONFIG.sheetName}&_=${Date.now()}`)}`
+                },
+                {
+                    name: 'JSON via CORS Proxy',
+                    url: `https://corsproxy.io/?${encodeURIComponent(`https://docs.google.com/spreadsheets/d/${CONFIG.sheetId}/gviz/tq?tqx=out:json&sheet=${CONFIG.sheetName}&_=${Date.now()}`)}`
+                },
+                {
+                    name: 'Alternative CORS Proxy',
+                    url: `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://docs.google.com/spreadsheets/d/${CONFIG.sheetId}/gviz/tq?tqx=out:json&sheet=${CONFIG.sheetName}&_=${Date.now()}`)}`
+                }
+            ];
+            
+            for (const method of methods) {
+                try {
+                    const resultDiv = document.createElement('div');
+                    resultDiv.className = 'test-result';
+                    resultDiv.innerHTML = `Testing ${method.name}...`;
+                    testResults.appendChild(resultDiv);
+                    
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(() => controller.abort(), 10000);
+                    
+                    const response = await fetch(method.url, {
+                        signal: controller.signal,
+                        mode: 'cors'
+                    });
+                    
+                    clearTimeout(timeoutId);
+                    
+                    if (response.ok) {
+                        const data = await response.text();
+                        resultDiv.innerHTML = `✅ ${method.name}: SUCCESS (${data.length} bytes)`;
+                        resultDiv.classList.add('test-success');
+                    } else {
+                        resultDiv.innerHTML = `❌ ${method.name}: HTTP ${response.status}`;
+                        resultDiv.classList.add('test-failure');
+                    }
+                } catch (error) {
+                    const resultDiv = document.createElement('div');
+                    resultDiv.className = 'test-result test-failure';
+                    resultDiv.innerHTML = `❌ ${method.name}: ${error.message}`;
+                    testResults.appendChild(resultDiv);
+                }
+            }
+            
+            showStatus('Connection test completed', 'info');
+        }
+
+        // ===== FORCE REFRESH FUNCTION =====
+        function forceRefresh() {
+            forceRefreshFlag = true;
+            showStatus('⚡ Force refreshing data (bypassing all caches)...', 'info');
+            refreshMessages();
+        }
+
+        // ===== POSTER FUNCTIONS =====
+        function createPage(pageNumber, pageMessages, isFirstPage = false, isLastPage = false) {
+            const page = document.createElement('div');
+            page.className = 'a3-landscape-page';
+            
+            if (!isFirstPage) page.classList.add('no-header-page');
+            if (!isLastPage) page.classList.add('no-footer-page');
+            
+            // Background elements
+            const bg = document.createElement('div');
+            bg.className = 'poster-bg';
+            page.appendChild(bg);
+            
+            ['circle-1', 'circle-2', 'circle-3'].forEach(cls => {
+                const circle = document.createElement('div');
+                circle.className = `decoration-circle ${cls}`;
+                page.appendChild(circle);
+            });
+            
+            // Header only on first page
+            if (isFirstPage) {
+                const header = document.createElement('div');
+                header.className = 'poster-header';
+                const currentDate = new Date();
+                const options = { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                };
+                const formattedDate = currentDate.toLocaleDateString('en-US', options).toUpperCase();
+                
+                header.innerHTML = `
+                    <h1 class="poster-title">Congratulations Asma Naeem!</h1>
+                    <p class="poster-subtitle">From our ICAP desk to your future home—may the transition to a beautiful married life happen at just the right moment. Wishing you all the very best, Asma!</p>
+                    <div class="poster-date">${formattedDate}</div>
+                `;
+                page.appendChild(header);
+            }
+            
+            // Messages grid
+            const messagesGrid = document.createElement('div');
+            messagesGrid.className = 'poster-messages';
+            page.appendChild(messagesGrid);
+            
+            // Footer only on last page
+            if (isLastPage) {
+                const footer = document.createElement('div');
+                footer.className = 'poster-footer';
+                footer.innerHTML = `
+                    <div class="signature">With Warm Wishes</div>
+                    <div class="footer-text">From Your Colleagues at ICAP, Examination Department</div>
+                `;
+                page.appendChild(footer);
+                
+                setTimeout(() => {
+                    const footerText = footer.querySelector('.footer-text');
+                    if (footerText) {
+                        footerText.style.display = 'block';
+                        footerText.style.visibility = 'visible';
+                        footerText.style.opacity = '1';
+                        footerText.style.color = '#ffffff';
+                    }
+                }, 100);
+            }
+            
+            // Page number
+            const pageNumberDiv = document.createElement('div');
+            pageNumberDiv.className = 'page-number';
+            pageNumberDiv.textContent = `Page ${pageNumber} of ${totalPages}`;
+            page.appendChild(pageNumberDiv);
+            
+            // Fill with messages
+            displayMessagesOnPage(pageMessages, messagesGrid, pageNumber);
+            return page;
+        }
+
+        function displayMessagesOnPage(pageMessages, grid, pageNumber) {
+            grid.innerHTML = '';
+            
+            for (let i = 0; i < CONFIG.messagesPerPage; i++) {
+                const tile = document.createElement('div');
+                const globalIndex = ((pageNumber - 1) * CONFIG.messagesPerPage) + i;
+                
+                if (i < pageMessages.length && pageMessages[i]) {
+                    const msg = pageMessages[i];
+                    const isEmpty = isEmptyMessage(msg);
+                    const textSizeClass = getTextSizeClass(msg.message);
+                    const colorClass = getColorClass(globalIndex);
+                    
+                    tile.className = `message-tile ${isEmpty ? 'placeholder' : 'filled'} ${!isEmpty ? colorClass : ''}`;
+                    
+                    const messageText = msg.message || 'Add your farewell message here...';
+                    const displayName = msg.name || 'Your Colleague';
+                    const displayDept = msg.department || 'Team';
+                    
+                    tile.innerHTML = `
+                        <div class="sender-name">${displayName}</div>
+                        <div class="message-text-container">
+                            <div class="message-text ${textSizeClass} ${isEmpty ? 'placeholder-text' : ''}">"${messageText}"</div>
+                        </div>
+                        ${displayDept ? `<div class="department-badge">${displayDept}</div>` : ''}
+                    `;
+                } else {
+                    tile.className = 'message-tile placeholder';
+                    tile.innerHTML = `
+                        <div class="sender-name">Your Colleague</div>
+                        <div class="message-text-container">
+                            <div class="message-text placeholder-text">"Add your farewell message here..."</div>
+                        </div>
+                        <div class="department-badge">Team</div>
+                    `;
+                }
+                
+                grid.appendChild(tile);
+            }
+            
+            setTimeout(() => {
+                document.querySelectorAll('.message-text-container').forEach(container => {
+                    container.scrollTop = 0;
+                    container.scrollLeft = 0;
+                    
+                    const textElement = container.querySelector('.message-text');
+                    if (textElement) {
+                        const hasHorizontalScroll = container.scrollWidth > container.clientWidth;
+                        const hasVerticalScroll = container.scrollHeight > container.clientHeight;
+                        
+                        if (hasHorizontalScroll || hasVerticalScroll) {
+                            const scrollHint = document.createElement('div');
+                            scrollHint.className = 'scroll-hint';
+                            scrollHint.innerHTML = '↔↕';
+                            scrollHint.title = 'Scroll to see all text';
+                            container.appendChild(scrollHint);
+                        }
+                    }
+                });
+            }, 100);
+        }
+
+        function createPageNavigation() {
+            const pageNav = document.getElementById('pageNav');
+            pageNav.innerHTML = '';
+            
+            if (totalPages > 1 && isAdminMode) {
+                pageNav.style.display = 'flex';
+                for (let i = 1; i <= totalPages; i++) {
+                    const btn = document.createElement('button');
+                    btn.className = `page-nav-btn ${i === currentPage ? 'current-page' : ''}`;
+                    btn.textContent = `Page ${i}`;
+                    btn.onclick = () => goToPage(i);
+                    pageNav.appendChild(btn);
+                }
+            } else {
+                pageNav.style.display = 'none';
+            }
+        }
+
+        function goToPage(pageNum) {
+            currentPage = pageNum;
+            showPage(currentPage);
+            createPageNavigation();
+        }
+
+        function showPage(pageNum) {
+            document.querySelectorAll('.a3-landscape-page').forEach((page, index) => {
+                page.style.display = index + 1 === pageNum ? 'flex' : 'none';
+            });
+        }
+
+        // ===== PRINT FUNCTIONS =====
+        function prepareForPrint() {
+            return new Promise((resolve) => {
+                if (isPrinting) return resolve();
+                
+                isPrinting = true;
+                
+                document.querySelectorAll('.a3-landscape-page').forEach(page => {
+                    page.style.display = 'flex';
+                });
+                
+                document.getElementById('pageNav').style.display = 'none';
+                document.getElementById('webControls').style.opacity = '0';
+                document.getElementById('instructionsPanel').style.opacity = '0';
+                document.getElementById('printShortcut').style.opacity = '0';
+                
+                setTimeout(() => {
+                    resolve();
+                }, 100);
+            });
+        }
+
+        function restoreAfterPrint() {
+            isPrinting = false;
+            
+            document.getElementById('webControls').style.opacity = '1';
+            document.getElementById('instructionsPanel').style.opacity = '1';
+            document.getElementById('printShortcut').style.opacity = '1';
+            
+            showPage(currentPage);
+            createPageNavigation();
+        }
+
+        function printPoster() {
+            if (isPrinting) return;
+            
+            showStatus(`🖨️ Printing ${totalPages} page(s)...`, 'info');
+            
+            const printBtn = document.getElementById('printBtn');
+            const originalText = printBtn.innerHTML;
+            printBtn.innerHTML = '⏳ Preparing...';
+            printBtn.disabled = true;
+            
+            prepareForPrint().then(() => {
+                setTimeout(() => {
+                    window.print();
+                    
+                    setTimeout(() => {
+                        printBtn.innerHTML = originalText;
+                        printBtn.disabled = false;
+                        restoreAfterPrint();
+                        showStatus('✅ Print dialog opened!', 'success');
+                    }, 1000);
+                }, 500);
+            });
+        }
+
+        // Print event listeners
+        window.addEventListener('beforeprint', prepareForPrint);
+        window.addEventListener('afterprint', restoreAfterPrint);
+
+        // ===== MAIN FUNCTIONS =====
+        async function loadMessages() {
+            try {
+                // Disable refresh button during fetch
+                const refreshBtn = document.getElementById('refreshBtn');
+                refreshBtn.disabled = true;
+                refreshBtn.innerHTML = '⏳ Loading...';
+                
+                let fetchedMessages;
+                
+                if (isDemoMode) {
+                    fetchedMessages = [...DEMO_MESSAGES];
+                    showStatus('📋 Loading demo messages...', 'info');
+                } else {
+                    showStatus('📡 Connecting to Google Sheets...', 'info');
+                    fetchedMessages = await fetchFromGoogleSheets();
+                    
+                    if (fetchedMessages.length === 0) {
+                        throw new Error('No messages found in Google Sheet');
+                    }
+                }
+                
+                messages = fetchedMessages;
+                const container = document.getElementById('multiPagesContainer');
+                container.innerHTML = '';
+                
+                const messagePages = splitMessagesIntoPages(messages);
+                totalPages = messagePages.length;
+                
+                messagePages.forEach((pageMessages, index) => {
+                    const page = createPage(
+                        index + 1, 
+                        pageMessages, 
+                        index === 0, 
+                        index === messagePages.length - 1
+                    );
+                    
+                    if (index > 0 && !isAdminMode) page.style.display = 'none';
+                    container.appendChild(page);
+                });
+                
+                updateInstructionsInfo();
+                createPageNavigation();
+                
+                if (isDemoMode) {
+                    showStatus(`🎨 Loaded ${messages.length} demo messages in ${totalPages} pages`, 'success');
+                } else {
+                    showStatus(`✅ Successfully loaded ${messages.length} messages`, 'success');
+                }
+                
+            } catch (error) {
+                console.error('Error loading messages:', error);
+                
+                if (!isDemoMode) {
+                    // Switch to demo mode if Google Sheets fails
+                    isDemoMode = true;
+                    document.getElementById('modeBadge').textContent = 'DEMO MODE';
+                    document.getElementById('modeBadge').style.background = 'linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%)';
+                    
+                    showStatus('⚠️ Google Sheets failed. Using Demo Mode instead.', 'error');
+                    showStatus('ℹ️ To fix: 1) Ensure sheet is public, 2) Try opening via local server (VS Code Live Server)', 'info');
+                    
+                    // Retry with demo mode
+                    setTimeout(() => {
+                        loadMessages();
+                    }, 1000);
+                } else {
+                    showStatus(`Error: ${error.message}`, 'error');
+                }
+            } finally {
+                isFetching = false;
+                
+                // Re-enable refresh button
+                const refreshBtn = document.getElementById('refreshBtn');
+                refreshBtn.disabled = false;
+                refreshBtn.innerHTML = '🔄 Refresh Messages';
+                
+                setTimeout(() => {
+                    document.getElementById('loadingScreen').style.display = 'none';
+                    updateModeDisplay();
+                }, 500);
+            }
+        }
+
+        function updateInstructionsInfo() {
+            const filledMessages = messages.filter(msg => !isEmptyMessage(msg)).length;
+            
+            document.getElementById('totalMessageCount').textContent = messages.length;
+            document.getElementById('filledMessageCount').textContent = filledMessages;
+            document.getElementById('pageCount').textContent = totalPages;
+            document.getElementById('currentModeDisplay').textContent = isDemoMode ? 'Demo Mode' : 'Google Sheets Mode';
+        }
+
+        function toggleMode() {
+            isDemoMode = !isDemoMode;
+            const badge = document.getElementById('modeBadge');
+            
+            if (isDemoMode) {
+                badge.textContent = 'DEMO MODE';
+                badge.style.background = 'linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%)';
+                showStatus('Switched to Demo Mode', 'info');
+            } else {
+                badge.textContent = 'GOOGLE SHEETS MODE';
+                badge.style.background = 'linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%)';
+                showStatus('Switched to Google Sheets Mode', 'info');
+            }
+            
+            updateModeDisplay();
+            document.getElementById('loadingScreen').style.display = 'flex';
+            setTimeout(loadMessages, 500);
+        }
+
+        function refreshMessages() {
+            // Clear cache to force fresh fetch
+            cachedData = null;
+            lastFetchTime = null;
+            
+            document.getElementById('loadingScreen').style.display = 'flex';
+            document.getElementById('loadingText').textContent = isDemoMode ? 
+                'Refreshing demo messages...' : 
+                'Refreshing from Google Sheets...';
+            showStatus('Refreshing messages...', 'info');
+            setTimeout(loadMessages, 100);
+        }
+
+        function openGoogleSheet() {
+            window.open(`https://docs.google.com/spreadsheets/d/${CONFIG.sheetId}/edit`, '_blank');
+            showStatus('Opening Google Sheet...', 'info');
+        }
+
+        // ===== INITIALIZE =====
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Farewell Poster Initializing...');
+            
+            // Check for admin mode
+            checkAdminMode();
+            
+            // Check if running from file:// protocol
+            if (window.location.protocol === 'file:') {
+                console.warn('⚠️ Running from file:// protocol');
+                showStatus('⚠️ File mode: For Google Sheets, try using a local server', 'info');
+                document.getElementById('loadingText').textContent = 'File mode: Loading with fallback options...';
+            }
+            
+            // Hide loading screen after timeout
+            setTimeout(() => {
+                document.getElementById('loadingScreen').style.display = 'none';
+            }, 2000);
+            
+            // Load messages
+            loadMessages();
+            
+            // Set up auto-refresh every 1 minute
+            setInterval(() => {
+                if (!isDemoMode) {
+                    console.log('Auto-refreshing messages...');
+                    refreshMessages();
+                }
+            }, CONFIG.refreshInterval * 60000);
+            
+            // Listen for URL changes
+            window.addEventListener('popstate', checkAdminMode);
+            
+            // Add keyboard shortcuts
+            document.addEventListener('keydown', function(event) {
+                // Ctrl+R to refresh
+                if ((event.ctrlKey || event.metaKey) && event.key === 'r') {
+                    event.preventDefault();
+                    refreshMessages();
+                }
+                // Ctrl+P to print
+                if ((event.ctrlKey || event.metaKey) && event.key === 'p') {
+                    event.preventDefault();
+                    printPoster();
+                }
+                // F5 to refresh
+                if (event.key === 'F5') {
+                    event.preventDefault();
+                    refreshMessages();
+                }
+                // Ctrl+Shift+R to force refresh
+                if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key === 'R') {
+                    event.preventDefault();
+                    forceRefresh();
+                }
+            });
+        });
+
+        window.addEventListener('error', function(event) {
+            console.error('Global error:', event.error);
+            showStatus(`Error: ${event.message}`, 'error');
+        });
+    </script>
+</body>
+</html>
